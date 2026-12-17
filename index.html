@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS 322 algorithm questions</title>
+<meta name="claude:search" content="A study guide listing every algorithm and coding question from past software engineering exams, with the question text, key idea, proof, tested code and time complexity. Covers binary search with invariants, merging, matrix search, quickselect and prefix sums.">
+<style>
+  :root{
+    --bg:#fbfaf7; --fg:#1d1c1a; --muted:#66625b; --card:#ffffff; --border:#e3e0d8;
+    --accent:#2f5d8a; --accent-soft:#e8eff6; --code-bg:#f3f1ec; --warn:#8a4b12; --warn-soft:#fbf0e4;
+    --ok:#2e6b3f; --ok-soft:#e7f2ea;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#161615; --fg:#ebe9e4; --muted:#a39f97; --card:#1f1f1d; --border:#34332f;
+      --accent:#8db7e0; --accent-soft:#1f2a35; --code-bg:#262523; --warn:#e2a66b; --warn-soft:#2e2419;
+      --ok:#8fcf9f; --ok-soft:#1c2a20;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#161615; --fg:#ebe9e4; --muted:#a39f97; --card:#1f1f1d; --border:#34332f;
+    --accent:#8db7e0; --accent-soft:#1f2a35; --code-bg:#262523; --warn:#e2a66b; --warn-soft:#2e2419;
+    --ok:#8fcf9f; --ok-soft:#1c2a20;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  main{max-width:880px;margin:0 auto;padding:32px 16px 80px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+  h2{font-size:22px;margin:48px 0 12px;padding-top:8px;border-top:1px solid var(--border)}
+  h3{font-size:18px;margin:0 0 4px}
+  h4{font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:18px 0 6px}
+  p{margin:8px 0}
+  .lede{color:var(--muted);margin-bottom:20px}
+  a{color:var(--accent)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+  pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:8px 0}
+  pre code{background:none;padding:0;font-size:inherit}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;margin:18px 0}
+  .src{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
+  blockquote{margin:8px 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 6px 6px 0}
+  .trap{background:var(--warn-soft);border-left:3px solid var(--warn);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0}
+  .trap b{color:var(--warn)}
+  .big{background:var(--ok-soft);border-left:3px solid var(--ok);padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .tablewrap{overflow-x:auto}
+  ul,ol{padding-left:22px;margin:6px 0}
+  li{margin:3px 0}
+  .toc{columns:2;column-gap:28px;font-size:15px}
+  @media (max-width:600px){.toc{columns:1} h1{font-size:25px} main{padding:20px 16px 60px} .card{padding:16px} pre{font-size:12.5px;padding:12px} table{font-size:13px} th,td{padding:7px 4px}}
+  body{overflow-x:clip}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Every algorithm question from his exams</h1>
+<p class="lede">These are all the coding and algorithm design questions I found in the papers you gave me: 4 finals, 3 midterms, Prelim 2 and the sample exam file. Each one has the question, the key idea, a proof sketch, code and the time complexity. I tested every solution with random inputs against a slow brute-force version. The solutions are mine, not his answer key.</p>
+
+<div class="card">
+  <h3>What he keeps testing</h3>
+  <ul>
+    <li><b>Binary search on an unsorted array, using an invariant.</b> This is his favorite. His notes say: "Binary search is not necessarily only about a sorted list: trying to keep the invariant conditions by safely reducing the data size by a big chunk is the key." It appears in 3 questions: Q3, Q6 and Q7.</li>
+    <li><b>Merging.</b> The alternating merge appeared twice, and bottom-up merge sort appeared twice, including Spring 2026.</li>
+    <li><b>"Can you always find it?"</b> He wants an existence proof, not just code. Prove it with the invariant, or by contradiction, or by pigeonhole.</li>
+    <li><b>Justify the time complexity.</b> Every Q5 says "Provide brief analyses and justifications of the time complexities." His Prelim 1 note: "show math/stat/alg rigor, not hand-wavy description."</li>
+    <li><b>Coding vs. design.</b> In Spring 2026: "Coding needs your code (a pseudo-code can only have partial credit), and Algorithm design only needs pseudo-code and descriptions."</li>
+  </ul>
+</div>
+
+<h2 id="index">All questions</h2>
+<div class="tablewrap">
+<table>
+  <tr><th>#</th><th>Question</th><th>Where</th><th>Method</th><th>Target</th></tr>
+  <tr><td>1</td><td><a href="#q1">Two values that sum to 2020</a></td><td>Final S20 5a</td><td>Hash set</td><td>O(n)</td></tr>
+  <tr><td>2</td><td><a href="#q2">5 values closest to x in a sorted array</a></td><td>Final S20 5b, Final F21 5a</td><td>Binary search + two pointers</td><td>O(log n)</td></tr>
+  <tr><td>3</td><td><a href="#q3">Find the repeated element in 1..n</a></td><td>Final F20 5a</td><td>Binary search + invariant</td><td>O(log n)</td></tr>
+  <tr><td>4</td><td><a href="#q4">Alternating merge of two sorted arrays</a></td><td>Final S20 5c, Final F20 5b</td><td>Two pointers</td><td>O(|A|+|B|)</td></tr>
+  <tr><td>5</td><td><a href="#q5">Bottom-up (iterative) merge sort</a></td><td>Final F20 5c, <b>Final S26 5b</b></td><td>Merge widths 1, 2, 4, ...</td><td>O(n log n)</td></tr>
+  <tr><td>6</td><td><a href="#q6">Local maximum</a></td><td><b>Final S26 5a</b></td><td>Binary search + invariant</td><td>O(log n)</td></tr>
+  <tr><td>7</td><td><a href="#q7">Adjacent pair with A[i] ≠ A[i+1]</a></td><td>Midterm Oct 2021 Q5</td><td>Binary search + invariant</td><td>O(log n)</td></tr>
+  <tr><td>8</td><td><a href="#q8">Search a row- and column-sorted matrix</a></td><td>Midterm Oct 2021 Q4, Midterm S22 Q4</td><td>Staircase walk</td><td>O(n)</td></tr>
+  <tr><td>9</td><td><a href="#q9">Median by random anchor (quickselect)</a></td><td>Final F21 5b</td><td>Partition + recurse on one side</td><td>O(n) average</td></tr>
+  <tr><td>10</td><td><a href="#q10">Power a<sup>n</sup> in O(log n)</a></td><td>Sample exam file Q4</td><td>Repeated squaring</td><td>O(log n)</td></tr>
+  <tr><td>11</td><td><a href="#q11">Segment whose sum mod m = 0</a></td><td>Prelim 2 S26 Q3</td><td>Prefix sums + pigeonhole</td><td>O(n)</td></tr>
+</table>
+</div>
+<p style="font-size:14px;color:var(--muted)">S20 = Spring 2020, F20 = Fall 2020, F21 = Fall 2021, S22 = Spring 2022, S26 = Spring 2026. One more question exists but I could not read it: Midterm Fall 2020 Q4, "Efficient algorithm design: pseudo-code will do." Your screenshot ends after the title line. The power question is in <code>Jie Wei Sample Exam.pdf</code>, and the file does not say which exam it came from.</p>
+
+<!-- ================= Q1 ================= -->
+<h2 id="q1">1. Two values that sum to 2020</h2>
+<div class="card">
+<div class="src"><span class="tag">Final Spring 2020, 5a</span>10 pts</div>
+<blockquote>For an <i>unsorted</i> array A of n different elements, write a program to find out if there are two elements (may or may not be the same) whose sum is equal to 2020.</blockquote>
+<h4>Key idea</h4>
+<p>Go through the array once. For each x, check whether 2020 − x has already been seen. A hash set does each check in O(1) on average.</p>
+<p><b>"May or may not be the same":</b> all the elements are different, so two different elements cannot have the same value. The phrase most likely means you may use one element twice, so 1010 + 1010 counts. That is my reading. On the exam, write down which reading you use. The code below accepts 1010.</p>
+<pre><code>def has_pair_sum(A, target=2020):
+    seen = set()
+    for x in A:
+        if target - x in seen or 2 * x == target:
+            return True
+        seen.add(x)
+    return False</code></pre>
+<h4>Complexity</h4>
+<p>O(n) average time: n steps, each an O(1) hash lookup. O(n) extra space.</p>
+<p><b>Other option:</b> sort the array, then move two pointers inward from both ends. This takes O(n log n) time but uses no hash set. Mention it as the trade-off between time and space.</p>
+</div>
+
+<!-- ================= Q2 ================= -->
+<h2 id="q2">2. The 5 values closest to x</h2>
+<div class="card">
+<div class="src"><span class="tag">Final Spring 2020, 5b</span><span class="tag">Final Fall 2021, 5a</span>10 pts each</div>
+<blockquote><b>S20:</b> For a <i>sorted</i> (in descending order) array A, find the set S of 5 elements that are closest to the value 2020, that is, for all elements A[i]'s that don't belong to this set S, |2020 − A[i]| ≥ max|S(k) − 2020|, for all k = 1..5.<br><b>F21:</b> For a sorted array A of size n, write an efficient program to find 5 values in A that are closest in value to a query value x, i.e., the returned 5 values are those A[i]'s with smallest possible difference |A[i] − x|.</blockquote>
+<h4>Key idea</h4>
+<ol>
+  <li>Use binary search to find where x would go in the array.</li>
+  <li>The closest values are next to that position. Put one pointer on each side.</li>
+  <li>5 times: take the closer of the two candidates and move that pointer outward.</li>
+</ol>
+<p>Do not sort by distance. That takes O(n log n) and ignores that the array is already sorted.</p>
+<pre><code>def k_closest(A, x, k=5):            # A sorted ascending
+    n = len(A)
+    lo, hi = 0, n                    # binary search: first index with A[i] &gt;= x
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if A[mid] &lt; x: lo = mid + 1
+        else: hi = mid
+    lo = hi - 1                      # lo walks left, hi walks right
+    out = []
+    while len(out) &lt; k and (lo &gt;= 0 or hi &lt; n):
+        if hi &gt;= n or (lo &gt;= 0 and x - A[lo] &lt;= A[hi] - x):
+            out.append(A[lo]); lo -= 1
+        else:
+            out.append(A[hi]); hi += 1
+    return out</code></pre>
+<p><b>Descending array (S20):</b> do the same with the comparisons reversed. You can also read index i as A[n−1−i]. Do not copy the array in reverse, because the copy alone costs O(n).</p>
+<h4>Complexity</h4>
+<p>O(log n + k). With k = 5 fixed, that is O(log n).</p>
+<div class="trap"><b>Traps:</b> x can be smaller than every element or larger than every element, so one pointer starts outside the array. The array can have fewer than 5 elements. Ties at equal distance: either choice is correct, but say which one you take.</div>
+</div>
+
+<!-- ================= Q3 ================= -->
+<h2 id="q3">3. Find the repeated element</h2>
+<div class="card">
+<div class="src"><span class="tag">Final Fall 2020, 5a</span>7 pts</div>
+<blockquote>For a sorted array of size n with value from 1 thru n. Suppose one element is randomly chosen and repeated and located next to it, one such array is [1, 2, 3, 3, 4, 5, 6, 7] where n is 7 and 3 is repeated. Develop an algorithm with the lowest possible time complexity to find out the only repeated element.</blockquote>
+<h4>Key idea</h4>
+<p>Use 0-based indexes. <b>Before</b> the duplicate, A[i] = i + 1. <b>After</b> the extra copy, every value is shifted one place, so A[i] = i. You can test any index in O(1) and know which side of the duplicate it is on. That is a binary search.</p>
+<pre><code>index:  0  1  2  3  4  5  6  7
+value:  1  2  3  3  4  5  6  7
+        A[i] = i+1 |  A[i] = i</code></pre>
+<pre><code>def find_repeat(A):
+    lo, hi = 0, len(A) - 1           # invariant: A[lo] == lo+1 and A[hi] == hi
+    while hi - lo &gt; 1:
+        mid = (lo + hi) // 2
+        if A[mid] == mid + 1: lo = mid
+        else: hi = mid
+    return A[hi]</code></pre>
+<h4>Why it is correct</h4>
+<p>At the start, A[0] = 1 and the last element A[n] = n, so the invariant holds. Each step keeps it. When hi = lo + 1, A[hi] = hi and A[lo] = lo + 1 = hi, so A[hi] is the repeated value.</p>
+<h4>Complexity</h4>
+<p>O(log n): the range halves each step. Scanning or summing would be O(n). He asked for "lowest possible", so O(n) loses points.</p>
+</div>
+
+<!-- ================= Q4 ================= -->
+<h2 id="q4">4. Alternating merge</h2>
+<div class="card">
+<div class="src"><span class="tag">Final Spring 2020, 5c</span><span class="tag">Final Fall 2020, 5b</span>10 pts / 8 pts</div>
+<blockquote>Give two sorted arrays A and B, develop a function to generate a new sorted array C that consists of elements strictly from A and B alternatively, i.e., if A=[1,4,5], B=[2,6], then C=[1,2,4,6]; if A=[5,6], B=[2,4], then C=[5]. Your code should handle all possible cases that may arise.</blockquote>
+<h4>The rule, from his two examples</h4>
+<ul>
+  <li>Start with A. Take A's smallest element.</li>
+  <li>Then take the smallest element of B that is larger than the last one taken. Then the next larger one from A, and so on.</li>
+  <li>Stop when the array whose turn it is has nothing larger.</li>
+</ul>
+<p>Check: A=[5,6], B=[2,4]. Take 5 from A. B has nothing larger than 5, so stop: C=[5]. This rule is how I read his examples. He does not state it in words, so write your reading in your answer.</p>
+<pre><code>def alt_merge(A, B):
+    C, i, j, turn = [], 0, 0, 0      # turn 0 = take from A, 1 = take from B
+    while True:
+        if turn == 0:
+            while i &lt; len(A) and C and A[i] &lt;= C[-1]: i += 1
+            if i == len(A): break
+            C.append(A[i]); i += 1
+        else:
+            while j &lt; len(B) and B[j] &lt;= C[-1]: j += 1
+            if j == len(B): break
+            C.append(B[j]); j += 1
+        turn ^= 1
+    return C</code></pre>
+<h4>Complexity</h4>
+<p>O(|A| + |B|). Pointers i and j only move forward, so each element is looked at once.</p>
+<div class="trap"><b>"Handle all possible cases":</b> A is empty (return []), B is empty (return [A[0]]), duplicate values (use <code>&lt;=</code> so C stays strictly increasing), and one array is used up early.</div>
+</div>
+
+<!-- ================= Q5 ================= -->
+<h2 id="q5">5. Bottom-up merge sort</h2>
+<div class="card">
+<div class="src"><span class="tag">Final Fall 2020, 5c</span><span class="tag">Final Spring 2026, 5b</span>9 pts / 10 pts</div>
+<blockquote><b>F20:</b> Write an <i>iterative</i> function iterativeMerge(A) to sort an unsorted input A into sorted array by iteratively applying the merge function. Assume the merge function merge(B, C) is available for you to call where the two sorted array B and C is merged into a larger sorted array with time complexity linear to the total size B and C.<br><b>S26:</b> The original merge sort uses top-down recursion to sort an array. Now use the same idea but invoke a bottom-up procedure to sort, assuming the function merge(A, B), which merges two sorted arrays A and B into a new sorted array, is available for you to use (no need to write one). First, describe your plan/idea, then write the code in any programming language you feel comfortable with.</blockquote>
+<h4>Plan (S26 asks for this first)</h4>
+<ol>
+  <li>Each single element is a sorted run of width 1.</li>
+  <li>Merge neighboring runs in pairs: width 1 → 2 → 4 → 8 ...</li>
+  <li>Stop when one run covers the whole array.</li>
+</ol>
+<pre><code>[5, 2, 8, 1, 9, 3]
+width 1: [2,5] [1,8] [3,9]
+width 2: [1,2,5,8] [3,9]
+width 4: [1,2,3,5,8,9]</code></pre>
+<pre><code>def iterative_merge_sort(A):         # merge(B, C) is given
+    width = 1
+    while width &lt; len(A):
+        out = []
+        for s in range(0, len(A), 2 * width):
+            out += merge(A[s:s + width], A[s + width:s + 2 * width])
+        A = out
+        width *= 2
+    return A</code></pre>
+<h4>Complexity</h4>
+<p>Each pass merges every element once: O(n), because merge is linear. The width doubles each pass, so there are ⌈log₂ n⌉ passes. Total: <b>O(n log n)</b>. Extra space is O(n).</p>
+<div class="trap"><b>Trap:</b> when n is not a power of 2, the last group has no partner, or a shorter one. The slice <code>A[s+width : s+2*width]</code> is empty or short in that case, so merge still works. Say this in your answer, because it shows you handled "all cases".</div>
+</div>
+
+<!-- ================= Q6 ================= -->
+<h2 id="q6">6. Local maximum</h2>
+<div class="card">
+<div class="src"><span class="tag">Final Spring 2026, 5a</span>10 pts, "efficient search design"</div>
+<blockquote>Given an array A of size n with all different values (no two elements in A are equal) such that A[0] &lt; A[1] and A[n−2] &gt; A[n−1], devise an <i>efficient</i> algorithm to find out a <i>local maximum</i> (an i such that A[i−1] &lt; A[i] &gt; A[i+1]), are you always able to find such i? Describe and <i>mathematically</i> justify your claim and the corresponding time complexity.</blockquote>
+<h4>Key idea</h4>
+<p>Look at A[mid] and A[mid+1]. If the values go <b>up</b> from mid to mid+1, a peak must exist to the right. If they go <b>down</b>, a peak must exist at mid or to the left. Keep only that half.</p>
+<pre><code>def local_max(A):
+    lo, hi = 1, len(A) - 2           # invariant: A[lo-1] &lt; A[lo] and A[hi] &gt; A[hi+1]
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if A[mid] &lt; A[mid + 1]: lo = mid + 1
+        else: hi = mid
+    return lo</code></pre>
+<h4>Proof (he asks for this)</h4>
+<ul>
+  <li><b>Invariant:</b> A[lo−1] &lt; A[lo] and A[hi] &gt; A[hi+1]. It holds at the start because of the given A[0] &lt; A[1] and A[n−2] &gt; A[n−1].</li>
+  <li><b>It stays true:</b> if A[mid] &lt; A[mid+1], set lo = mid+1, and then A[lo−1] &lt; A[lo]. Otherwise A[mid] &gt; A[mid+1], because all values differ. Set hi = mid, and then A[hi] &gt; A[hi+1].</li>
+  <li><b>At the end:</b> lo = hi, so A[lo−1] &lt; A[lo] &gt; A[lo+1]. That is a local maximum.</li>
+</ul>
+<div class="big"><b>"Always able to find?" Yes.</b> Short proof: take the largest element of A. It is not A[0], because A[0] &lt; A[1]. It is not A[n−1], because A[n−1] &lt; A[n−2]. So it has a neighbor on each side, and both neighbors are smaller. That makes it a local maximum.</div>
+<h4>Complexity</h4>
+<p>O(log n): the range [lo, hi] halves each step, and each step is O(1).</p>
+</div>
+
+<!-- ================= Q7 ================= -->
+<h2 id="q7">7. Adjacent pair with different values</h2>
+<div class="card">
+<div class="src"><span class="tag">Midterm Oct 14, 2021, Q5</span>12 pts</div>
+<blockquote>For an array A of size N and A[1] != A[N] (!= is not equal), devise an efficient algorithm to find a pair of elements A[i] and A[i+1] such that A[i] != A[i+1]. <b><i>Can you always find such adjacent pair and why? Justify your conclusion with rigorous reasoning.</i></b></blockquote>
+<h4>Key idea</h4>
+<p>This is the same pattern as Q6. Keep two ends whose values differ. Check the middle. It differs from at least one end, so keep the half where the ends still differ.</p>
+<pre><code>def adjacent_diff(A):                # A[0] != A[-1]
+    lo, hi = 0, len(A) - 1           # invariant: A[lo] != A[hi]
+    while hi - lo &gt; 1:
+        mid = (lo + hi) // 2
+        if A[mid] != A[lo]: hi = mid
+        else: lo = mid               # then A[mid] == A[lo] != A[hi]
+    return lo                        # A[lo] != A[lo+1]</code></pre>
+<h4>Proof</h4>
+<ul>
+  <li>The invariant A[lo] ≠ A[hi] holds at the start (given) and after each step (see the comments).</li>
+  <li>The loop ends with hi = lo + 1, so A[lo] ≠ A[lo+1].</li>
+</ul>
+<div class="big"><b>"Always?" Yes, by contradiction.</b> Suppose every adjacent pair were equal: A[1] = A[2] = ... = A[N]. Then A[1] = A[N], which contradicts the given A[1] ≠ A[N].</div>
+<h4>Complexity</h4>
+<p>O(log N). A linear scan also works but is O(N). Because he says "efficient", give the O(log N) version.</p>
+</div>
+
+<!-- ================= Q8 ================= -->
+<h2 id="q8">8. Search a sorted matrix</h2>
+<div class="card">
+<div class="src"><span class="tag">Midterm Oct 2021, Q4 (descending)</span><span class="tag">Midterm Spring 2022, Q4 (ascending)</span>10–12 pts</div>
+<blockquote><b>S22:</b> For a 2D n by n square matrix A where the integer values for each row and column are sorted in ascending order, e.g., A = [[1,3,5],[2,6,7],[5,8,15]], for n=3; given a query value v and assuming v is in A, design an efficient algorithm to quickly locate v in A with any possible dimension n. Your time complexity is a function of n. Describe and justify your time complexity, pseudo-code will do.<br><b>Oct 2021:</b> the same, but sorted in <i>descending</i> order, e.g., A = [[15,7,6],[8,4,2],[5,3,1]].</blockquote>
+<h4>Key idea: start at the top-right corner</h4>
+<p>In the ascending matrix, the top-right value is the <b>largest in its row</b> and the <b>smallest in its column</b>. So one comparison rules out a whole row or a whole column:</p>
+<ul>
+  <li>v &lt; current: v cannot be in this column, so move <b>left</b>.</li>
+  <li>v &gt; current: v cannot be in this row, so move <b>down</b>.</li>
+</ul>
+<pre><code>def matrix_search_asc(M, v):
+    r, c = 0, len(M) - 1             # top-right corner
+    while r &lt; len(M) and c &gt;= 0:
+        if M[r][c] == v: return (r, c)
+        if M[r][c] &gt; v: c -= 1       # too big: drop this column
+        else: r += 1                 # too small: drop this row
+    return None</code></pre>
+<p><b>Descending version (Oct 2021):</b> start at the same corner and swap the two comparisons. There, the top-right value is the smallest in its row and the largest in its column. If M[r][c] &lt; v, move left. Otherwise move down.</p>
+<h4>Complexity</h4>
+<p>Each step removes a row or a column, and there are n of each. So there are at most 2n − 1 steps: <b>O(n)</b>. Compare: binary search in each row is O(n log n), and checking every cell is O(n²).</p>
+<div class="trap"><b>Trap:</b> starting at the top-left or bottom-right corner does not work. From there, both directions go the same way (both larger or both smaller), so one comparison does not tell you which way to move.</div>
+</div>
+
+<!-- ================= Q9 ================= -->
+<h2 id="q9">9. Median with a random anchor (quickselect)</h2>
+<div class="card">
+<div class="src"><span class="tag">Final Fall 2021, 5b</span>10 pts</div>
+<blockquote>We want to develop a <i>median find</i> function similar to quicksort: to find the median value of an unsorted numerical array A, we first randomly choose an anchor v and by comparing with all values in A to obtain v's rank r in A, if r is half of the size A, then v is the median and we are done. If not, then v separates array A into 2 sub-arrays and you figure out an idea to locate the median of A based on r until the median is located recursively.</blockquote>
+<h4>Key idea</h4>
+<p>Split A into values below v, equal to v and above v. The median is at rank n/2. If that rank falls in the lower part, recurse on the lower part only. If it falls in the upper part, recurse on the upper part and <b>subtract</b> the number of values you skipped from the rank you are looking for. Unlike quicksort, you recurse on <b>one</b> side only.</p>
+<pre><code>import random
+
+def quickselect(A, r):               # r-th smallest value, 0-based
+    v = random.choice(A)
+    less = [x for x in A if x &lt; v]
+    eq   = [x for x in A if x == v]
+    if r &lt; len(less):
+        return quickselect(less, r)
+    if r &lt; len(less) + len(eq):
+        return v
+    more = [x for x in A if x &gt; v]
+    return quickselect(more, r - len(less) - len(eq))
+
+median = quickselect(A, len(A) // 2)</code></pre>
+<h4>Complexity</h4>
+<ul>
+  <li><b>Average O(n):</b> a random anchor usually lands near the middle and removes a large part of the array. Roughly T(n) = T(3n/4) + O(n), which gives n(1 + 3/4 + 9/16 + ...) = 4n = O(n).</li>
+  <li><b>Worst case O(n²):</b> if every anchor is the smallest or largest value, each round removes only one element.</li>
+  <li>Sorting first would be O(n log n), so quickselect is faster on average.</li>
+</ul>
+<div class="trap"><b>Traps:</b> remember the rank shift when you recurse on the upper part. For an even n, say which median you return (index n/2, or the average of the two middle values). Duplicate values are handled by the <code>eq</code> group.</div>
+</div>
+
+<!-- ================= Q10 ================= -->
+<h2 id="q10">10. Power a<sup>n</sup> in O(log n)</h2>
+<div class="card">
+<div class="src"><span class="tag">Jie Wei Sample Exam.pdf, Q4 "Coding with time demand"</span>10 pts</div>
+<blockquote>Write a function using any programming language of your choice, either recursive or iterative, to evaluate the power function a<sup>n</sup> for a certain constant a with time complexity O(log n), pay attention to all possible cases of a and n.</blockquote>
+<h4>Key idea: repeated squaring</h4>
+<p>a<sup>13</sup> = a<sup>8</sup> · a<sup>4</sup> · a<sup>1</sup>, because 13 = 1101 in binary. Square a at each step, and multiply it into the result when the current bit of n is 1.</p>
+<pre><code>def power(a, n):
+    if n &lt; 0:
+        if a == 0:
+            raise ValueError("0 to a negative power is undefined")
+        return 1 / power(a, -n)
+    result = 1                       # also covers n == 0
+    while n &gt; 0:
+        if n &amp; 1: result *= a        # current bit of n is 1
+        a *= a
+        n &gt;&gt;= 1
+    return result</code></pre>
+<p><b>Recursive version:</b> a<sup>n</sup> = (a<sup>n/2</sup>)² if n is even, and a · (a<sup>(n−1)/2</sup>)² if n is odd. Compute a<sup>n/2</sup> <b>once</b> and square it. Calling it twice makes the function O(n).</p>
+<h4>"All possible cases of a and n"</h4>
+<ul>
+  <li>n = 0: return 1. Also state your convention for 0<sup>0</sup>; this code returns 1.</li>
+  <li>n &lt; 0: return 1 / a<sup>−n</sup>.</li>
+  <li>a = 0 and n &lt; 0: undefined (division by zero).</li>
+  <li>a &lt; 0: the sign works out by itself.</li>
+  <li>Large n: the result can overflow in C or Java. Mention it.</li>
+</ul>
+<h4>Complexity</h4>
+<p>n is halved each loop: O(log n) multiplications.</p>
+</div>
+
+<!-- ================= Q11 ================= -->
+<h2 id="q11">11. Segment whose sum is divisible by m</h2>
+<div class="card">
+<div class="src"><span class="tag">Prelim 2, Spring 2026, Q3</span>10 pts</div>
+<blockquote>For a fixed positive number m and an unsorted integer array A of size n, (A[i] could be positive/negative), find a contiguous segment in A, such that the sum of this segment, i.e., (A[k]+A[k+1]+...+A[l]) % m = 0, that is, remainder over m is 0, for segment from k to l, where k ≥ 0, l ≤ n. What is the time complexity of your algorithm? Can you always find such a contiguous segment? Provide rigorous mathematical justifications for both of your claims.</blockquote>
+<h4>Key idea: prefix sums mod m</h4>
+<p>Let P(i) = (A[0] + ... + A[i]) mod m, and P(−1) = 0 for the empty prefix. If P(a) = P(b) with a &lt; b, then the segment A[a+1..b] has sum P(b) − P(a) ≡ 0 (mod m). Store the first index of each remainder, and stop at the first repeat.</p>
+<pre><code>def zero_mod_segment(A, m):
+    first = {0: -1}                  # remainder -&gt; first prefix index
+    s = 0
+    for i, x in enumerate(A):
+        s = (s + x) % m              # in C/Java: ((s + x) % m + m) % m
+        if s in first:
+            return (first[s] + 1, i) # segment k..l
+        first[s] = i
+    return None</code></pre>
+<h4>Complexity</h4>
+<p>O(n) time: one pass with O(1) work per element. Use an array of size m in place of the dictionary for O(m) space.</p>
+<div class="big"><b>"Always?" Yes when n ≥ m, by pigeonhole.</b> There are n + 1 prefix values (including the empty prefix 0), and only m possible remainders. If n + 1 &gt; m, two prefixes must share a remainder, so a segment exists. When n &lt; m it can fail: A = [1] with m = 2 has no such segment. Give both parts of this answer.</div>
+<div class="trap"><b>Trap:</b> A[i] can be negative. In C, C++ and Java, <code>-3 % 5</code> is −3, not 2, so two equal remainders can look different. Fix it with <code>((s % m) + m) % m</code>. Python's <code>%</code> already returns 0..m−1.</div>
+</div>
+
+<!-- ================= Notes ================= -->
+<h2 id="notes">Algorithm topics in his notes (not seen on an exam yet)</h2>
+<p>These are in his "Low-level design" notes. None of the exams you gave me asks them as coding questions, but he could.</p>
+<div class="card">
+  <h3>Min/max search: sublinear time is impossible</h3>
+  <p>His note: "Min/max search problem, O(n): prove sublinear is impossible (by contradiction); but a good idea is still needed to reduce the k in kn."</p>
+  <ul>
+    <li><b>Proof:</b> suppose an algorithm finds the max without reading some element A[j]. Change A[j] to a value larger than everything else. The algorithm reads the same values and gives the same answer, which is now wrong. So every element must be read: Ω(n).</li>
+    <li><b>Reducing k:</b> finding min and max separately takes about 2n comparisons. Compare elements in pairs first. The larger of each pair goes against the max and the smaller against the min. That is 3 comparisons per 2 elements, so about 1.5n.</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>Missing customer</h3>
+  <p>N customers numbered 1..N, one is missing. Subtract the sum of the ones present from N(N+1)/2. That is O(1) space, not O(n) for a lookup table. For k missing customers, track the power sums Σi<sup>1</sup>, ..., Σi<sup>k</sup>. That gives k equations in k unknowns. For k = 2 he mentions a product, with logs to avoid overflow.</p>
+</div>
+
+<h2>How to write the answer</h2>
+<div class="card">
+  <ol>
+    <li><b>Idea first</b>, in 1–2 sentences. Spring 2026 says "First, describe your plan/idea."</li>
+    <li><b>Code</b> (for "Coding" questions) or pseudo-code (for "Algorithm design").</li>
+    <li><b>Invariant or proof:</b> what stays true each step, and why the result is correct.</li>
+    <li><b>Existence:</b> answer "can you always find it?" with a proof.</li>
+    <li><b>Complexity with a reason:</b> "halves each step, so O(log n)", not just "O(log n)".</li>
+    <li><b>Edge cases:</b> empty array, size 1, ties, negatives, overflow.</li>
+  </ol>
+</div>
+
+</main>
+</body>
+</html>
